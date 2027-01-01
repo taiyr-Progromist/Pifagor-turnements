@@ -20,7 +20,7 @@ if database_url.startswith("mysql://"):
     )
 elif database_url.startswith("postgresql://"):
     database_url = database_url.replace(
-        "postgresql://", "postgresql+psycopg://", 1
+        "postgresql://", "postgresql+psycopg2://", 1
     )
 
 app.config["SQLALCHEMY_DATABASE_URI"] = (
