@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div><span class="eyebrow">МАТЕМАТИКА · ЗНАНИЯ · ПОБЕДЫ</span><h1>Твой следующий<br><em>турнир начинается здесь.</em></h1><p>Участвуй в соревнованиях, следи за результатами и собирай достижения.</p>
+  {% if not me %}<a class="button" href="{{ url_for('register') }}">Создать аккаунт</a>{% else %}<a class="button" href="{{ url_for('profile') }}">Мой профиль</a>{% endif %}</div>
+  <div class="hero-art"><div class="orb">π</div><div class="float-card">🏆 <b>Твоя победа</b><small>начинается с участия</small></div></div>
+</section>
+<div class="section-head"><div><span class="eyebrow">СОРЕВНОВАНИЯ</span><h2>Активные турниры</h2></div></div>
+{% set active = tournaments|selectattr('status','equalto','registration')|list %}
+{% if active %}
+<div class="cards">{% for t in active %}<article class="t-card">
+  {% if t.banner_url %}<img class="banner" src="{{ t.banner_url }}" alt="Баннер турнира">{% else %}<div class="banner placeholder">π</div>{% endif %}
+  <div class="card-body"><span class="status">Регистрация открыта</span><h3>{{ t.title }}</h3><p>{{ t.description[:150] }}{% if t.description|length > 150 %}…{% endif %}</p><a class="text-link" href="{{ url_for('tournament_detail', tournament_id=t.id) }}">Подробнее →</a></div>
+</article>{% endfor %}</div>
+{% else %}<div class="empty"><div class="empty-icon">🏆</div><h3>Турниров на данный момент нет</h3><p>Когда администраторы опубликуют соревнования, они появятся здесь.</p></div>{% endif %}
+{% endblock %}

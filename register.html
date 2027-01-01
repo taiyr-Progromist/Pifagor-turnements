@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Регистрация · Pifagor{% endblock %}
+{% block content %}<div class="auth-wrap wide"><form class="panel auth" method="post"><span class="eyebrow">НОВЫЙ УЧАСТНИК</span><h1>Создать аккаунт</h1>
+<label>ФИО<input name="full_name" required></label><label>Логин<input name="login" required minlength="3"></label><label>Пароль<input type="password" name="password" required minlength="8"></label>
+<label>Должность<select name="role" id="role" required><option value="">Выберите должность</option><option value="student">Ученик</option><option value="teacher">Учитель</option><option value="tracker">Трекер</option></select></label>
+<label id="grade-row" class="hidden">Класс<input name="grade" placeholder="Например, 5А"></label>
+<label>Ваш Microsoft Teams<input name="teams" required placeholder="Рабочий аккаунт Teams"></label>
+<label class="check"><input type="checkbox" name="confirmed" value="yes" required> Подтверждаю, что все указанные данные правильные.</label>
+<div class="notice">После настройки Microsoft Teams на указанный аккаунт будет отправлен код подтверждения. Сейчас отправка кодов ещё не подключена, поэтому регистрация не создаёт аккаунт.</div>
+<button class="button full">Продолжить</button><p class="muted center">Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a></p></form></div>
+<script>const role=document.getElementById('role'), row=document.getElementById('grade-row');role.addEventListener('change',()=>row.classList.toggle('hidden',role.value!=='student'));</script>
+{% endblock %}
