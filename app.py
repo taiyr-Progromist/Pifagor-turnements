@@ -14,9 +14,9 @@ app = Flask(__name__)
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "change-this-secret-before-deploying")
 database_url = os.getenv("DATABASE_URL", "").strip()
 
-if database_url.startswith("postgres://"):
+if database_url.startswith("mysql://"):
     database_url = database_url.replace(
-        "postgres://", "postgresql+psycopg://", 1
+        "mysql://", "mysql+pymysql://", 1
     )
 elif database_url.startswith("postgresql://"):
     database_url = database_url.replace(
