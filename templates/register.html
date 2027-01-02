@@ -4,7 +4,9 @@
 <label>Пароль<input type="password" name="password" required minlength="8" autocomplete="new-password"></label>
 <label>Роль<select name="role" id="role" required><option value="">Выберите роль</option><option value="student">Ученик</option><option value="teacher">Учитель</option><option value="tracker">Трекер</option></select></label>
 <label id="grade-row" class="hidden">Класс<input name="grade" placeholder="Например, 5А"></label>
-<label>Microsoft Teams (необязательно)<input name="teams" placeholder="Можно оставить пустым"></label>
+<label>Microsoft Teams username
+<input name="teams" maxlength="160" placeholder="Например, taiyr237">
+</label>
 <label class="check"><input type="checkbox" name="confirmed" value="yes" required> Подтверждаю, что все указанные данные правильные.</label>
 <div class="notice">Код в Microsoft Teams не отправляется. После регистрации аккаунт создаётся сразу.</div>
 <button class="button full">Зарегистрироваться</button><p class="muted center">Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a></p></form></div>
