@@ -8,6 +8,6 @@
 <input name="teams" maxlength="160" placeholder="Например, taiyr237">
 </label>
 <label class="check"><input type="checkbox" name="confirmed" value="yes" required> Подтверждаю, что все указанные данные правильные.</label>
-<div class="notice">Код в Microsoft Teams не отправляется. После регистрации аккаунт создаётся сразу.</div>
+
 <button class="button full">Зарегистрироваться</button><p class="muted center">Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a></p></form></div>
 <script>const role=document.getElementById('role'),row=document.getElementById('grade-row');function updateGrade(){row.classList.toggle('hidden',role.value!=='student');row.querySelector('input').required=role.value==='student'}role.addEventListener('change',updateGrade);updateGrade();</script>{% endblock %}
