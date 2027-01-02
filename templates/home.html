@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 <section class="hero">
   <div><span class="eyebrow">МАТЕМАТИКА · ЗНАНИЯ · ПОБЕДЫ</span><h1>Твой следующий<br><em>турнир начинается здесь.</em></h1><p>Участвуй в соревнованиях, следи за результатами и собирай достижения.</p>
   {% if not me %}<a class="button" href="{{ url_for('register') }}">Создать аккаунт</a>{% else %}<a class="button" href="{{ url_for('profile') }}">Мой профиль</a>{% endif %}</div>
